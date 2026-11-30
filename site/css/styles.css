@@ -405,7 +405,8 @@ footer p{font-size:.95rem}
 .ep-quote{margin:14px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--gold)}
 .ep-quote p{font:italic 600 clamp(1.45rem,4.4vw,1.9rem)/1.25 var(--display);color:var(--ep-accent);text-wrap:balance}
 .ep-credit{font:700 .76rem/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.ep-quote + .ep-credit{padding-left:19px;margin-top:-2px}
+.ep-photo-credit{margin-top:-10px;padding-left:2px}
+.ep-quote .ep-quote-by{margin-top:6px;font:700 .76rem/1.3 var(--body);color:var(--muted);text-wrap:wrap}
 .ep-missing{background:var(--panel);border:1px dashed var(--gold);border-radius:10px;padding:18px}
 
 /* Join box */

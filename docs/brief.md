@@ -43,13 +43,13 @@ Sections, in order:
    - one big photo or video at a time, swipe on phones, arrow keys on computers
    - counter "3 of 24"
    - a strip of small thumbnails under it to jump to any item
+   - under the strip, a small caption "Photos by Mithil B." (all credits joined: "Mithil B. and Sam S."). Moved here 2026-11-29 (Chandra): under the quote it read as the quote's speaker.
    - videos show a poster with a play button, never play by themselves
 4. Numbers strip: badge-style tiles, big number with a word under it ("12 miles", "2 nights", "1,800 ft climbed", "6 service hours", "14 Scouts"). Weather as a word tile. Food and fun ratings as stars. Empty values are hidden. Scrolls sideways on a phone when there are many.
 5. Memories: one story card per Scout write-up:
    - the story paragraph
    - short labeled lines: "Best moment", "Funniest moment", "Tip for next time"
-   - the quote of the trip set large, as a pull-quote
-   - "Photos by Sam S." at the bottom
+   - the quote of the trip set large, as a pull-quote, with "A Scout" under it (no name; Chandra 2026-11-29)
 6. Join box: "Want your Scout on the next trip? We meet Tuesdays at 7 PM at Journey Church in Folsom." Button "Join Us" to https://links.troop134.org/new-scout-signup.
 7. Previous and next event links, and "All albums".
 8. Small line: "Want a photo removed? Email webmaster@troop134.org".
@@ -83,3 +83,10 @@ Stitch project `18194236812770850426` ("Troop 134 photo albums"). Chosen by Clau
 
 - Photos wall: screen `24d834aec2d14ce9af782710be508c40`, saved as `docs/stitch/photos-wall.png`. Build note: drop the copyright line; use the site's existing footer.
 - Event page: screen `a0660cb7cac84674a8bc018ba7da4193`, saved as `docs/stitch/event-page.png` (rendered from the screen HTML at 390 px). Build notes: the numbers strip also holds the Scouts, weather, Food and Fun star tiles (scrolls sideways); use the site's existing header and footer; take-down line and join box as shown.
+
+## Change 2026-11-29: photo credit placement
+
+- Problem: "Photos by Mithil B." sat under the pull-quote, indented to match it, so readers took Mithil for the quote's speaker (West Point Cadet Talk album).
+- Decision (Chandra, multiple choice): credit under the thumbnail strip; quote labelled "A Scout".
+- Comp: Stitch screen `a0660cb7cac84674a8bc018ba7da4193` edited in place (Stitch did not save new files; the comp was rendered from its recorded edits), saved as `docs/stitch/event-page-credit.png`.
+- Stitch: yes (Event page, credit placement)
