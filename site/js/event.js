@@ -164,6 +164,18 @@
     settle(0);
   }
 
+  /* ---------- photo credit, under the photos (not under the quote, where it read as the quote's speaker) ---------- */
+  var credits = [];
+  (Array.isArray(data.memories) ? data.memories : []).forEach(function (m) {
+    var c = m && str(m.credit);
+    if (c && credits.indexOf(c) < 0) credits.push(c);
+  });
+  if (total && credits.length) {
+    var names = credits.length < 3 ? credits.join(" and ") : credits.slice(0, -1).join(", ") + " and " + credits[credits.length - 1];
+    $("credit").textContent = "Photos by " + names;
+    $("credit").hidden = false;
+  }
+
   /* ---------- numbers strip ---------- */
   var st = data.stats || {}, tiles = [];
   function tile(value, word, cls) { tiles.push({ value: value, word: word, cls: cls }); }
@@ -255,9 +267,9 @@
       if (str(m.quote)) {
         var q = el("blockquote", "ep-quote");
         q.appendChild(el("p", null, "“" + str(m.quote).replace(/^["“”]+|["“”]+$/g, "") + "”"));
+        q.appendChild(el("p", "ep-credit ep-quote-by", "A Scout"));
         art.appendChild(q);
       }
-      if (str(m.credit)) art.appendChild(el("p", "ep-credit", "Photos by " + str(m.credit)));
       list.appendChild(art);
     });
     $("memories").hidden = false;
