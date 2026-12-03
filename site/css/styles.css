@@ -351,8 +351,10 @@ footer p{font-size:.95rem}
 .ep-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;aspect-ratio:4/3;max-height:74vh;outline:none}
 .ep-track::-webkit-scrollbar{display:none}
 .ep-track:focus-visible{box-shadow:inset 0 0 0 3px var(--gold)}
-.ep-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;min-width:0}
-.ep-slide img,.ep-slide video{display:block;width:100%;height:100%;object-fit:contain;background:#0C1810}
+/* Each slide is exactly the frame's size, and the photo is pinned inside it, so a tall (portrait)
+   photo shrinks to fit instead of growing past the frame and being cut off at the top and bottom. */
+.ep-slide{flex:0 0 100%;position:relative;height:100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.ep-slide img,.ep-slide video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#0C1810}
 .ep-arrow{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(21,41,28,.74);color:#fff;cursor:pointer;transition:background-color .2s ease,opacity .2s ease}
 .ep-arrow:hover{background:var(--forest)}
 .ep-arrow:disabled{opacity:0;pointer-events:none}
