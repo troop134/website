@@ -58,7 +58,7 @@ window.SITE = {
     { "key": "join",        "role": "Joining the Troop",         "email": "join@troop134.org",        "about": "Visits, sign-up, and current costs for new families." },
     { "key": "advancement", "role": "Advancement",               "email": "advancement@troop134.org", "about": "Ranks, merit badges, and Scoutbook records." },
     { "key": "treasurer",   "role": "Treasurer",                 "email": "treasurer@troop134.org",   "about": "Dues, event payments, and reimbursements." },
-    { "key": "fundraising", "role": "Fundraising and Donations", "email": "fundraising@troop134.org", "about": "Christmas tree recycling, popcorn, camp cards, and donations." },
+    { "key": "fundraising", "role": "Fundraising and Donations", "email": "treasurer@troop134.org",   "about": "Christmas tree recycling, popcorn, camp cards, and donations." },
     { "key": "web",         "role": "Website",                   "email": "web@troop134.org",         "about": "Corrections or updates to this site." }
   ],
 
