@@ -11,7 +11,8 @@ const PAYPAL = {
   sandbox: { api: 'https://api-m.sandbox.paypal.com', sdk: 'https://www.sandbox.paypal.com/web-sdk/v6/core' },
 };
 const ORDER_ID = /^[A-Z0-9]{1,36}$/;
-const DECLINED = new Set(['INSTRUMENT_DECLINED', 'TRANSACTION_REFUSED']);
+// PayPal's words for "no money was taken".
+const DECLINED = new Set(['INSTRUMENT_DECLINED', 'TRANSACTION_REFUSED', 'PAYER_CANNOT_PAY', 'PAYMENT_DENIED', 'COMPLIANCE_VIOLATION']);
 const MAX_BODY = 1000;       // characters
 const WAIT_MS = 25000;       // stop waiting for PayPal after this time
 

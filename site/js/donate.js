@@ -8,6 +8,8 @@ import { checkAmount } from './donate-amount.js';
    post(path, body)    asks our server, gives { ok, data }                                    */
 export function createPayment({ readAmount, show, post }) {
   let step = 'free';   // free -> open (PayPal's window) -> finishing (taking the money) -> free
+  let tries = 0;
+  const taken = new Set();   // orders we already asked PayPal to take
 
   function end(state, amount) {
     step = 'free';
@@ -34,12 +36,17 @@ export function createPayment({ readAmount, show, post }) {
       if (amount.error) { show(amount.error); return; }
       step = 'open';
       show('busy');
+      // An older try can fail late, when the donor is already in a new window. It must not end the new one.
+      const mine = ++tries;
+      const failMine = (err) => { if (mine === tries) fail(err); };
       const order = makeOrder(amount.value);
-      order.catch(fail);
-      try { await open(order); } catch { fail(); }
+      order.catch(failMine);
+      try { await open(order); } catch { failMine(); }
     },
+    // The donor said yes, so this order is always taken, and only one time.
     async approve({ orderId }) {
-      if (step !== 'open') return;
+      if (taken.has(orderId)) return;
+      taken.add(orderId);
       step = 'finishing';
       show('finishing');
       let result;
@@ -161,6 +168,11 @@ function startPage() {
           onApprove: (data) => payment.approve(data),
           onCancel: () => payment.cancel(),
           onError: () => payment.fail(),
+          // PayPal's last word when its window closes, in case nothing came before.
+          onComplete: ({ paymentSessionState: end } = {}) => {
+            if (end === 'canceled') payment.cancel();
+            if (end === 'error') payment.fail();
+          },
         });
         const button = $(id);
         button.addEventListener('click', () => payment.start((order) => paypal.start({ presentationMode: 'auto' }, order)));

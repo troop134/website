@@ -91,11 +91,16 @@ test('capture: says what PayPal says', async () => {
     const r = await call('capture', { body: { orderId: 'ORDER1' }, paypal: fakePayPal({ capture: () => captured(status, '35.00') }) });
     assert.deepEqual([r.status, r.data], [200, { status: answer, amount: '35.00' }]);
     assert.ok(r.calls.at(-1).url.endsWith('/v2/checkout/orders/ORDER1/capture'));
+    const { headers } = r.calls.at(-1).init;
+    assert.equal(headers['paypal-request-id'], 'capture-ORDER1', 'the same order can never be paid twice');
+    assert.equal(headers.prefer, 'return=representation', 'without this PayPal may leave out the amount');
   }
 });
 
 test('capture: declined', async () => {
-  for (const capture of [() => json({ details: [{ issue: 'INSTRUMENT_DECLINED' }] }, 422), () => captured('DECLINED', '35.00')]) {
+  const refused = ['INSTRUMENT_DECLINED', 'TRANSACTION_REFUSED', 'PAYER_CANNOT_PAY', 'PAYMENT_DENIED', 'COMPLIANCE_VIOLATION']
+    .map((issue) => () => json({ details: [{ issue }] }, 422));
+  for (const capture of [...refused, () => captured('DECLINED', '35.00')]) {
     const r = await call('capture', { body: { orderId: 'ORDER1' }, paypal: fakePayPal({ capture }) });
     assert.deepEqual([r.status, r.data], [402, { error: 'declined' }]);
   }

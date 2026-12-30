@@ -31,6 +31,8 @@ The donation box is on `site/support.html`. The donor types an amount and pays w
 
 The PayPal secret is not in this repo. It is in Cloudflare: Worker `troop134`, Settings, Variables and secrets, `PAYPAL_CLIENT_SECRET`. **Production** has the key for real money. **Previews Base** has the key for test money (PayPal sandbox). To change a key, make a new one in the PayPal developer dashboard and type it there. If the key is missing, the page shows an email link instead of the box.
 
+To try the box on your own computer, make a file `.dev.vars` with `PAYPAL_ENV=sandbox`, the sandbox `PAYPAL_CLIENT_ID` and the sandbox `PAYPAL_CLIENT_SECRET`. Without the first line it would use the settings for real money. Git ignores this file.
+
 ## Hosting
 
 Static site on Cloudflare Workers static assets, Worker `troop134` (account: webmaster@troop134.org). The Worker also runs a little code for the event pages and the donation box. `wrangler.jsonc` holds the config. DNS for troop134.org is on the same Cloudflare account.

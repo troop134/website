@@ -119,3 +119,29 @@ test('the server refuses an amount: the box says why', async () => {
   await t.payment.start(t.open);
   assert.deepEqual(t.last(), ['high']);
 });
+
+test('an old try that fails late does not end the new one', async () => {
+  const orders = [];
+  const t = setup({ order: () => new Promise((resolve) => { orders.push(resolve); }) });
+  const first = t.payment.start(t.open);
+  t.payment.cancel();
+  const second = t.payment.start(t.open);
+  orders[1]({ ok: true, data: { orderId: 'ORDER2' } });
+  await second;
+  orders[0](no('paypal')());   // the first order fails only now
+  await first;
+  assert.deepEqual(t.last(), ['busy']);
+  await t.payment.start(t.open);
+  assert.equal(t.log.opened, 2, 'the second window still counts as open');
+  await t.payment.approve({ orderId: 'ORDER2' });
+  assert.deepEqual([t.captures(), t.last()], [1, ['done', '20.00']]);
+});
+
+test('a payment the donor approved is always taken, one time', async () => {
+  const t = setup();
+  await t.payment.start(t.open);
+  t.payment.fail();   // a false alarm from PayPal before the approval
+  await t.payment.approve({ orderId: 'ORDER1' });
+  await t.payment.approve({ orderId: 'ORDER1' });
+  assert.deepEqual([t.captures(), t.last()], [1, ['done', '20.00']]);
+});
