@@ -27,7 +27,7 @@
   ],
   // Settings for `wrangler preview` (per-branch preview builds). Nothing above is copied to previews.
   "previews": {
-    "vars": { "PAYPAL_ENV": "sandbox", "PAYPAL_CLIENT_ID": "" },
+    "vars": { "PAYPAL_ENV": "sandbox", "PAYPAL_CLIENT_ID": "AdjU-XV_0Vvo8VI2ml4r7aEADOpZtTcul8B6K6LY1eXDNSnbSLp8D__8vsZ6UxJmg19KmrhU2j6SRHd1" },
     "ratelimits": [
       { "name": "DONATE_LIMITER", "namespace_id": "1342", "simple": { "limit": 10, "period": 60 } }
     ]
