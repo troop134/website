@@ -88,6 +88,7 @@ function startPage() {
   const $ = (id) => document.getElementById(id);
   const form = $('donate-form'), box = $('amt'), error = $('amt-err'), status = $('pay-status');
   const pays = $('pays'), thanks = $('thanks'), thanksText = $('thanks-text');
+  const hint = $('amt-hint'), hintText = hint.textContent;
   const contact = () => document.querySelector('#donate [data-email]').textContent;
 
   const AMOUNT_ERRORS = {
@@ -115,12 +116,16 @@ function startPage() {
   function show(state, amount) {
     showAmountError(AMOUNT_ERRORS[state] ? state : null);
     status.textContent = MESSAGES[state] ? MESSAGES[state]() : '';
+    // PayPal already has the amount. The box must not show another one while the payment is open.
+    box.readOnly = state === 'busy' || state === 'finishing';
+    hint.textContent = state === 'busy' ? 'To change it, close the payment form first.' : hintText;
     if (AMOUNT_ERRORS[state]) box.focus();
     if (THANKS[state]) {
       thanksText.textContent = THANKS[state](amount);
       form.hidden = true;
       thanks.hidden = false;
-      $('thanks-title').focus();
+      $('thanks-title').focus({ preventScroll: true });
+      thanks.scrollIntoView({ block: 'center' });   // else the top menu can cover it on a tall phone
     }
   }
 

@@ -449,6 +449,7 @@ footer p{font-size:.95rem}
 .money span{margin-right:8px;color:var(--muted)}
 .money input{flex:1;min-width:0;padding:12px 0;border:0;outline:0;background:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;caret-color:var(--gold)}
 .money input::selection{background:var(--gold);color:#15291C}
+.money:has(input:read-only){border-color:var(--muted);color:var(--muted)}
 .money:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 .money:has([aria-invalid="true"]){border-color:var(--red)}
 :root[data-theme="dark"] .money{border-color:var(--muted)}
