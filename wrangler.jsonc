@@ -20,7 +20,7 @@
   "r2_buckets": [
     { "binding": "ALBUMS", "bucket_name": "troop134-albums" }
   ],
-  "vars": { "PAYPAL_ENV": "live", "PAYPAL_CLIENT_ID": "" },
+  "vars": { "PAYPAL_ENV": "live", "PAYPAL_CLIENT_ID": "BAA8yEKiSRC3iRvgLZuOLOyuBTqwCdw66EGfLgfY5olqv-rzdHVIo1WfW2W8E8ZTh7T6W01FC7pkbsAaMQ" },
   // At most 10 new donations a minute from one address.
   "ratelimits": [
     { "name": "DONATE_LIMITER", "namespace_id": "1341", "simple": { "limit": 10, "period": 60 } }
