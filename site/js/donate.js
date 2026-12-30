@@ -153,6 +153,8 @@ function startPage() {
     box.focus();
   });
 
+  if (Date.now() >= Date.parse('2027-01-10T00:00:00-08:00')) $('tree-line').remove();   // the tree pickup is over
+
   const payment = createPayment({ readAmount: () => box.value, show, post });
 
   async function addButtons() {

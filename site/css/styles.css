@@ -445,6 +445,7 @@ footer p{font-size:.95rem}
 .donate-text p{margin-top:10px;max-width:56ch}
 .donate label{font-weight:700;font-size:1.08rem}
 .donate .hint{margin:2px 0 8px;color:var(--muted);font-size:.98rem}
+.donate .tree-line{margin:12px 0 0;color:var(--ink)}
 .money{display:flex;align-items:center;min-height:68px;padding:0 18px;border:2px solid var(--forest);border-radius:8px;background:var(--panel);color:var(--ink);font:700 2rem/1 var(--display)}
 .money span{margin-right:8px;color:var(--muted)}
 .money input{flex:1;min-width:0;padding:12px 0;border:0;outline:0;background:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;caret-color:var(--gold)}
