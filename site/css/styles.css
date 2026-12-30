@@ -454,7 +454,7 @@ footer p{font-size:.95rem}
 .pay-status:not(:empty){margin-top:12px;font-weight:600}
 .pays{display:grid;gap:10px;align-content:start;min-height:170px;margin-top:16px}   /* room for 3 buttons, so the page does not jump */
 .pays.is-ready{min-height:0}
-.pays paypal-button,.pays venmo-button,.pays paypal-basic-card-button{display:block;width:100%;--paypal-button-border-radius:6px}
+.pays paypal-button,.pays venmo-button,.pays paypal-basic-card-container,.pays paypal-basic-card-button{display:block;width:100%;--paypal-button-border-radius:6px}
 .thanks{padding:4px 0 4px 18px;border-left:3px solid var(--gold)}
 .thanks h3{font-size:1.5rem}
 .thanks h3:focus{outline:0}
