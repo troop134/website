@@ -1,9 +1,11 @@
-// Worker for troop134.org. It runs only for /photos/* and the template paths /event, /event.html
+// Worker for troop134.org. It runs only for /photos/*, /api/donate/* and the template paths /event, /event.html
 // (see run_worker_first in wrangler.jsonc).
 // /photos/<slug> pages are filled from events/<slug>/event.json in the R2 bucket, so link
 // previews in WhatsApp and iMessage show the title and the cover photo.
+// /api/donate/* is the donation box: see donate.js.
 // Every other address is served from the static files in site/.
 import { renderEvent, MEDIA_BASE } from './render.js';
+import { handleDonate } from './donate.js';
 
 const SLUG = /^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$/;
 const EVENT_PATH = /^\/photos\/([^/]+)\/?$/;
@@ -32,6 +34,7 @@ async function readEvent(env, slug) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/donate/')) return handleDonate(request, env);
     // The raw template is never shown on its own (it would preview as "{{TITLE}}").
     if (TEMPLATE_PATHS.has(url.pathname)) return notFound(request, env);
     const m = url.pathname.match(EVENT_PATH);
