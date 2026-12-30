@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS and JavaScript only. No build step, no server code, no logins, no database (Scout spec 2026-09-26, hard rule 1). Hosted on Cloudflare Workers static assets: Worker `troop134`, `wrangler.jsonc` publishes `site/`. Changing data lives in `site/data/`: `site.js` (facts, role addresses, Eagles, stats, links), `events.txt` (events, read at runtime). Photo albums come from the photo bucket (`events/index.json`, event pages by the `/photos/*` Worker).
+Static HTML, CSS and JavaScript only. No build step, no server code, no logins, no database (Scout spec 2026-09-26, hard rule 1). Two small exceptions, both approved by Chandra: the event pages (`/photos/*`, 2026-11-19) and the donation box (`/api/donate/*`, 2026-12-29). Any other server code needs a new yes. Hosted on Cloudflare Workers static assets: Worker `troop134`, `wrangler.jsonc` publishes `site/`. Changing data lives in `site/data/`: `site.js` (facts, role addresses, Eagles, stats, links), `events.txt` (events, read at runtime). Photo albums come from the photo bucket (`events/index.json`, event pages by the `/photos/*` Worker).
 
 ## Users
 
@@ -43,7 +43,7 @@ Built by the troop's own Scouts, not a template service. The site itself is evid
 
 - Five Scout designs: Design 2 (winner) and 3, 5 at trail.troop134.org/website-vote/design-N/; Design 1 at sanuslide.github.io/troop-134-website; Design 4 on Netlify (404 at 2026-10-07).
 - Council Eagle list: 59 Eagles 1968 to 2026 (pre-1992 entries confirmed by Chandra 2026-10-07), on the Eagles page as first name, last initial, year.
-- No PayPal account: donations go through the Support page and fundraising@troop134.org (Chandra 2026-10-07).
+- Donations: the box on the Support page. The donor types an amount ($5 to $1,000, $20 is filled in) and pays the troop's PayPal account with PayPal, Venmo or a card. Contact: fundraising@troop134.org (Chandra 2026-12-29).
 - No confirmed events yet (Chandra 2026-10-07).
 - Site base is Scout Design 3 with Design 2's home hero (Chandra, 2026-10-07).
 - No testimonials, permissioned photos or confirmed events yet. Do not invent them. Parade photo (in the Design 3 source, not in this repo) stays out until parent permission is confirmed; then add it to `site/images/home/` and set `home.photo` in `site/data/site.js`.

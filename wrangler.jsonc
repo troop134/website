@@ -1,8 +1,12 @@
 // Cloudflare Workers static assets config for troop134.org.
 // Publishes everything in site/ as-is; there is no build step.
-// One small Worker script (worker/photos.js) runs only for /photos/* to fill each
+// One small Worker script (worker/photos.js) runs for /photos/* to fill each
 // event page from the photo bucket (approved by Chandra 2026-11-19). /photos itself
 // stays the static photos.html. /event and /event.html (the raw template) return 404.
+// It also runs for /api/donate/* (worker/donate.js, approved by Chandra 2026-12-29), so that
+// a donor can type an amount and pay with PayPal. The PayPal secret is NOT here: it is the
+// Cloudflare secret PAYPAL_CLIENT_SECRET. The client ID is public. Previews use PayPal's
+// sandbox (test money) and have their own settings in the "previews" block.
 {
   "name": "troop134",
   "compatibility_date": "2026-10-01",
@@ -11,11 +15,21 @@
     "directory": "./site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/photos/*", "/event", "/event.html"]
+    "run_worker_first": ["/photos/*", "/api/donate/*", "/event", "/event.html"]
   },
   "r2_buckets": [
     { "binding": "ALBUMS", "bucket_name": "troop134-albums" }
   ],
-  // Required by `wrangler preview` (per-branch preview builds); empty is fine.
-  "previews": {}
+  "vars": { "PAYPAL_ENV": "live", "PAYPAL_CLIENT_ID": "BAA8yEKiSRC3iRvgLZuOLOyuBTqwCdw66EGfLgfY5olqv-rzdHVIo1WfW2W8E8ZTh7T6W01FC7pkbsAaMQ" },
+  // At most 10 new donations a minute from one address.
+  "ratelimits": [
+    { "name": "DONATE_LIMITER", "namespace_id": "1341", "simple": { "limit": 10, "period": 60 } }
+  ],
+  // Settings for `wrangler preview` (per-branch preview builds). Nothing above is copied to previews.
+  "previews": {
+    "vars": { "PAYPAL_ENV": "sandbox", "PAYPAL_CLIENT_ID": "AdjU-XV_0Vvo8VI2ml4r7aEADOpZtTcul8B6K6LY1eXDNSnbSLp8D__8vsZ6UxJmg19KmrhU2j6SRHd1" },
+    "ratelimits": [
+      { "name": "DONATE_LIMITER", "namespace_id": "1342", "simple": { "limit": 10, "period": 60 } }
+    ]
+  }
 }

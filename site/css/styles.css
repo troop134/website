@@ -169,6 +169,10 @@ ul.clean{margin:0;padding-left:1.2em} ul.clean li + li{margin-top:8px}
 
 /* Leaders, fundraisers */
 .role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+/* Support page: keep room for the 3 fundraiser cards until they load, so the donation box below does not jump. */
+.role-grid[data-render="fundraisers"]:empty{min-height:180px}
+@media(max-width:860px){.role-grid[data-render="fundraisers"]:empty{min-height:340px}}
+@media(max-width:560px){.role-grid[data-render="fundraisers"]:empty{min-height:500px}}
 .role-card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .role-card p{color:var(--muted)}
 .role-email{font-weight:700;min-height:44px;display:inline-flex;align-items:center;word-break:break-word;margin-top:auto}
@@ -433,3 +437,32 @@ footer p{font-size:.95rem}
 .ep-takedown{text-align:center;color:var(--muted);font-size:.95rem;margin:0 auto}
 .ep-takedown a{display:inline-flex;align-items:center;min-height:44px}
 @media (prefers-reduced-motion:reduce){.ep-track,.ep-thumbs{scroll-behavior:auto}}
+
+/* Donation box (support.html) */
+.donate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px 48px;align-items:center;scroll-margin-top:80px}
+.donate > * + *{margin-top:0}
+.donate [hidden]{display:none}
+.donate-text p{margin-top:10px;max-width:56ch}
+.donate label{font-weight:700;font-size:1.08rem}
+.donate .hint{margin:2px 0 8px;color:var(--muted);font-size:.98rem}
+.money{display:flex;align-items:center;min-height:68px;padding:0 18px;border:2px solid var(--forest);border-radius:8px;background:var(--panel);color:var(--ink);font:700 2rem/1 var(--display)}
+.money span{margin-right:8px;color:var(--muted)}
+.money input{flex:1;min-width:0;padding:12px 0;border:0;outline:0;background:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;caret-color:var(--gold)}
+.money input::selection{background:var(--gold);color:#15291C}
+.money:has(input:read-only){border-color:var(--muted);color:var(--muted)}
+.money:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.money:has([aria-invalid="true"]){border-color:var(--red)}
+:root[data-theme="dark"] .money{border-color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .money{border-color:var(--muted)}}
+.err:not(:empty){margin-top:8px;color:var(--link);font-weight:700}
+.err:not(:empty)::before{content:"!";content:"!" / "";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--red);color:#fff;font-size:.85rem}
+.pay-status:not(:empty){margin-top:12px;font-weight:600}
+.pays{display:grid;gap:10px;align-content:start;min-height:170px;margin-top:16px}   /* room for 3 buttons, so the page does not jump */
+.pays.is-ready{min-height:0}
+.pays paypal-button,.pays venmo-button,.pays paypal-basic-card-container,.pays paypal-basic-card-button{display:block;width:100%;--paypal-button-border-radius:6px}
+.thanks{padding:4px 0 4px 18px;border-left:3px solid var(--gold)}
+.thanks h3{font-size:1.5rem}
+.thanks h3:focus{outline:0}
+.thanks p{margin-top:8px}
+.give-again{min-height:44px;padding:0;border:0;background:none;color:var(--link);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:760px){.donate{grid-template-columns:minmax(0,1fr)}}

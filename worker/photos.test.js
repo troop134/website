@@ -79,3 +79,9 @@ test('a missing template is a 404, never a 200', async () => {
   const res = await get('/photos/2026-09-25-fall-camporee', env);
   assert.equal(res.status, 404);
 });
+
+test('donate routes reach the donate handler', async () => {
+  const res = await get('/api/donate/config', makeEnv());
+  assert.equal(res.status, 503);   // no PayPal key in this fake env, and never the static page
+  assert.deepEqual(await res.json(), { error: 'not-ready' });
+});
