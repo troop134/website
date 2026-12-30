@@ -20,8 +20,19 @@ In October 2026 the troop voted on five Scout-built designs. The new site brings
 
 Page views are counted with Umami Cloud (cookieless, no personal data), account webmaster@troop134.org. New pages must include the Umami `<script>` tag from any existing page's `<head>`.
 
+## Donations
+
+The donation box is on `site/support.html`. The donor types an amount and pays with PayPal, Venmo or a card.
+
+- `site/js/donate-amount.js`: the smallest and largest amount. The page and the server both use it.
+- `site/js/donate.js`: the box on the page.
+- `worker/donate.js`: the server part that talks to PayPal.
+- Tests: `node --test worker/*.test.js site/js/*.test.js`. Run them after every change to these files.
+
+The PayPal secret is not in this repo. It is in Cloudflare: Worker `troop134`, Settings, Variables and secrets, `PAYPAL_CLIENT_SECRET`. **Production** has the key for real money. **Previews Base** has the key for test money (PayPal sandbox). To change a key, make a new one in the PayPal developer dashboard and type it there. If the key is missing, the page shows an email link instead of the box.
+
 ## Hosting
 
-Static site on Cloudflare Workers static assets, Worker `troop134` (account: webmaster@troop134.org). `wrangler.jsonc` holds the config. DNS for troop134.org is on the same Cloudflare account.
+Static site on Cloudflare Workers static assets, Worker `troop134` (account: webmaster@troop134.org). The Worker also runs a little code for the event pages and the donation box. `wrangler.jsonc` holds the config. DNS for troop134.org is on the same Cloudflare account.
 
 Everything the public sees lives in `site/` (start at `site/index.html`). Cloudflare publishes that folder as-is; there is no build step. Files outside `site/` (this README, `.github/`, `wrangler.jsonc`) are never published.
