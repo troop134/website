@@ -169,6 +169,10 @@ ul.clean{margin:0;padding-left:1.2em} ul.clean li + li{margin-top:8px}
 
 /* Leaders, fundraisers */
 .role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+/* Support page: keep room for the 3 fundraiser cards until they load, so the donation box below does not jump. */
+.role-grid[data-render="fundraisers"]:empty{min-height:180px}
+@media(max-width:860px){.role-grid[data-render="fundraisers"]:empty{min-height:340px}}
+@media(max-width:560px){.role-grid[data-render="fundraisers"]:empty{min-height:500px}}
 .role-card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .role-card p{color:var(--muted)}
 .role-email{font-weight:700;min-height:44px;display:inline-flex;align-items:center;word-break:break-word;margin-top:auto}
